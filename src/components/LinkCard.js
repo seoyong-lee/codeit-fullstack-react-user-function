@@ -5,8 +5,9 @@ import Button from "./Button";
 
 function LinkCard({ title, url, thumbUrl, onClick, onDelete }) {
   function handleClick(e) {
+    if (!onClick) return; // onClick이 없으면 링크 주소를 새 탭으로 엽니다
     e.preventDefault();
-    onClick?.();
+    onClick();
   }
 
   function handleDeleteClick(e) {

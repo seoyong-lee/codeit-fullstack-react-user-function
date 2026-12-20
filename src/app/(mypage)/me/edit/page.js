@@ -17,7 +17,7 @@ export default function EditPage() {
     email: "",
     bio: "",
   });
-  const { updateUser, user } = useAuth();
+  const { updateMe, user } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -53,7 +53,7 @@ export default function EditPage() {
       formData.append("email", values.email);
       formData.append("bio", values.bio);
 
-      await updateUser(formData);
+      await updateMe(formData);
 
       router.push("/me");
     } catch (error) {
