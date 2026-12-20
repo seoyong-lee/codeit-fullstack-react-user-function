@@ -29,7 +29,7 @@ export default function RouteGuard({ children }) {
 
   useEffect(() => {
     if (isPending) return; // 유저 데이터를 확인하는 중이면 기다립니다
-    // replace는 방문 기록을 남기지 않아 뒤로 가기로 다시 튕기지 않습니다
+    // replace는 현재 방문 기록을 대체해 뒤로 가기로 다시 튕기지 않습니다
     if (needLogin) router.replace("/login");
     else if (needLogout) router.replace("/me");
   }, [isPending, needLogin, needLogout, router]);
