@@ -7,7 +7,6 @@ import { userService } from "@/lib/userService";
 import Avatar from "@/components/Avatar";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
-import NextLink from "@/components/Link";
 import HorizontalRule from "@/components/HorizontalRule";
 import LinkCard from "@/components/LinkCard";
 import Link from "next/link";
@@ -36,10 +35,6 @@ export default function MyPage() {
     } finally {
       setLoading(false);
     }
-  }
-
-  function handleEditClick(linkId) {
-    router.push(`/me/links/${linkId}/edit`);
   }
 
   async function handleDeleteClick(linkId) {
@@ -90,16 +85,21 @@ export default function MyPage() {
               title={link.title}
               url={link.url}
               thumbUrl={link.thumbUrl}
-              onClick={() => handleEditClick(link.id)}
               onDelete={() => handleDeleteClick(link.id)}
             />
           </li>
         ))}
         <li>
-          <NextLink className={styles.CreateLink} href="/me/links/create">
+          {/* 링크 추가·수정 페이지는 이번 실습 범위 밖이라 비활성화했습니다 */}
+          <div
+            className={styles.CreateLink}
+            aria-disabled="true"
+            title="링크 추가는 이번 실습 범위 밖입니다"
+            style={{ opacity: 0.5, cursor: "not-allowed" }}
+          >
             <img src="/images/plus-square.svg" alt="더하기 아이콘" />
-            링크 추가하기
-          </NextLink>
+            링크 추가하기 (실습 범위 밖)
+          </div>
         </li>
       </ul>
     </>

@@ -18,6 +18,7 @@ export function PublicNav() {
 }
 
 function Nav() {
+  // TODO(실습 #4): useAuth()의 user가 있으면 이름 · 아바타 · 로그아웃 버튼을 보여 줍니다
   return (
     <header className={styles.Container}>
       <nav className={styles.Nav}>

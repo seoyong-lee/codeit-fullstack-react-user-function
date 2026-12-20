@@ -37,7 +37,6 @@ function LoginPage() {
       setError(null);
       setLoading(true);
       await authService.login(values.email, values.password);
-      alert("로그인에 성공했습니다.");
       router.push("/me");
     } catch (error) {
       setError(error.message);
@@ -84,7 +83,7 @@ function LoginPage() {
           type="button"
           appearance="outline"
           as="a"
-          href="https://learn.codeit.kr/api/link-service/auth/google"
+          href={`${process.env.NEXT_PUBLIC_API_URL}/auth/google`}
         >
           <img src="/images/google.svg" alt="Google" />
           구글로 시작하기

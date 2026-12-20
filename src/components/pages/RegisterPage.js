@@ -52,8 +52,6 @@ function RegisterPage() {
 
       await authService.register(values.name, values.email, values.password);
 
-      // 회원가입 성공 후 처리
-      alert("회원가입에 성공했습니다.");
       router.push("/login");
     } catch (error) {
       setError(error.message || "회원가입에 실패했습니다.");
@@ -70,7 +68,7 @@ function RegisterPage() {
         type="button"
         appearance="outline"
         as="a"
-        href="https://learn.codeit.kr/api/link-service/auth/google"
+        href={`${process.env.NEXT_PUBLIC_API_URL}/auth/google`}
       >
         <img src="/images/google.svg" alt="Google" />
         구글로 시작하기

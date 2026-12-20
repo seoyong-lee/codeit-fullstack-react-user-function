@@ -11,6 +11,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="ko">
+      {/* TODO(실습 #4): children을 Providers(src/app/providers.jsx)로 감쌉니다 */}
       <body className={inter.className}>{children}</body>
     </html>
   );
