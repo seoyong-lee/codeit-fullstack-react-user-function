@@ -48,6 +48,7 @@ function Button({
   if (AsComponent) {
     return (
       <AsComponent
+        href={href}
         className={buttonClasses}
         style={{
           backgroundColor:
