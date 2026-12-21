@@ -36,3 +36,14 @@ npm run dev
 
 - Network 탭에서 `POST /auth/login` 응답의 `Set-Cookie` 헤더를 확인합니다.
 - 쿠키가 저장되지 않으면 `credentials` 옵션부터 확인합니다.
+
+## 완성 코드
+
+슬라이드에는 풀이가 없습니다. 실습을 마친 뒤 다음 브랜치 `3-fetch-improve`의 아래 파일과 비교합니다.
+
+- `src/components/pages/LoginPage.js`
+
+```bash
+git fetch origin
+git diff origin/3-fetch-improve -- src/components/pages/LoginPage.js
+```
