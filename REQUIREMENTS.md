@@ -1,4 +1,4 @@
-# 수업 실습 #4 · 유저 기능 컨텍스트 구현하기
+# 수업 실습 #4 · 인증 Context 구현하기
 
 - 구분: 수업 실습 (30분)
 - 목표: 유저 데이터를 Context 하나로 모으고 새로 고침해도 로그인 상태가 유지되게 합니다. 이 브랜치에는 강사 시연 #3의 완성 코드가 들어 있습니다.
@@ -44,3 +44,18 @@ npm run dev
 
 - 새로 고침 직후 Network 탭에서 `GET /users/me`가 AuthProvider에서만 나가는지 확인합니다. (개발 모드에서는 Strict Mode 때문에 두 번 보일 수 있습니다.)
 - 프로필 편집 페이지(`/me/edit`)는 AuthProvider가 필요해 이 브랜치에서는 임시 페이지입니다. 완성본은 `5-redirect`부터 있습니다.
+
+## 완성 코드
+
+슬라이드에는 풀이가 없습니다. 실습을 마친 뒤 다음 브랜치 `5-redirect`의 아래 파일과 비교합니다.
+
+- `src/providers/AuthProvider.jsx`
+- `src/app/providers.jsx`
+- `src/components/Nav.js`
+
+```bash
+git fetch origin
+git diff origin/5-redirect -- src/providers/AuthProvider.jsx
+git diff origin/5-redirect -- src/app/providers.jsx
+git diff origin/5-redirect -- src/components/Nav.js
+```
