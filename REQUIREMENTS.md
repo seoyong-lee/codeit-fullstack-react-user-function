@@ -1,6 +1,6 @@
-# 강사 시연 #3 · 재사용할 수 있는 fetch 함수
+# 강사 시연 #3 · 공통 요청 함수
 
-- 구분: 강사 시연 (10분, 수강생은 따라 하지 않습니다)
+- 구분: 강사 시연 (14분, 수강생은 따라 하지 않습니다)
 - 목표: 요청마다 반복하던 주소, 헤더, 쿠키 옵션을 공통 함수(`src/lib/fetchClient.js`)에 모으고 페이지가 서비스 함수를 쓰게 바꿉니다. 이 브랜치에는 실습 #2의 완성 코드와 공통 함수(`fetchClient.js`, `authService.js`, `userService.js`)가 들어 있습니다.
 
 ## 준비
@@ -35,3 +35,18 @@ npm run dev
 ## 확인 방법
 
 - `.env`가 없으면 요청 주소가 `undefined/...`가 됩니다. `cp .env.example .env`부터 확인합니다.
+
+## 완성 코드
+
+슬라이드에는 풀이가 없습니다. 실습을 마친 뒤 다음 브랜치 `4-context`의 아래 파일과 비교합니다.
+
+- `src/lib/fetchClient.js`
+- `src/lib/authService.js`
+- `src/lib/userService.js`
+
+```bash
+git fetch origin
+git diff origin/4-context -- src/lib/fetchClient.js
+git diff origin/4-context -- src/lib/authService.js
+git diff origin/4-context -- src/lib/userService.js
+```
