@@ -39,3 +39,16 @@ npm run dev
 
 - 로그아웃 기능은 아직 없으므로 Application 탭 → Cookies에서 쿠키 두 개를 모두 지우고 새로 고침합니다.
 - `access-token`만 지우면 다음 단계의 토큰 갱신 때문에 결과가 달라질 수 있습니다.
+
+## 완성 코드
+
+슬라이드에는 풀이가 없습니다. 실습을 마친 뒤 다음 브랜치 `6-refreshToken`의 아래 파일과 비교합니다.
+
+- `src/providers/RouteGuard.jsx`
+- `src/providers/AuthProvider.jsx`
+
+```bash
+git fetch origin
+git diff origin/6-refreshToken -- src/providers/RouteGuard.jsx
+git diff origin/6-refreshToken -- src/providers/AuthProvider.jsx
+```
