@@ -14,7 +14,7 @@
 | `4-context` | 수업 실습 #4 인증 Context | `5-redirect` |
 | `5-redirect` | 수업 실습 #5 리다이렉트 | `6-refreshToken` |
 | `6-refreshToken` | 강사 시연 #6 토큰 자동 갱신 | `7-logout` |
-| `7-logout` | 자율 실습 #7 로그아웃 (선택) | `8-googleLogin` |
+| `7-logout` | 수업 실습 #7 로그아웃 | `8-googleLogin` |
 | `8-googleLogin` | 강사 시연 #8 구글 로그인 | - |
 
 ## 실행하기

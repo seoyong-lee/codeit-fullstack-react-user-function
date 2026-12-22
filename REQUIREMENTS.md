@@ -1,6 +1,6 @@
 # 강사 시연 #3 · 공통 요청 함수
 
-- 구분: 강사 시연 (14분, 수강생은 따라 하지 않습니다)
+- 구분: 강사 시연 (12분, 수강생은 따라 하지 않습니다)
 - 목표: 요청마다 반복하던 주소, 헤더, 쿠키 옵션을 공통 함수(`src/lib/fetchClient.js`)에 모으고 페이지가 서비스 함수를 쓰게 바꿉니다. 이 브랜치에는 실습 #2의 완성 코드와 공통 함수(`fetchClient.js`, `authService.js`, `userService.js`)가 들어 있습니다.
 
 ## 준비
@@ -35,6 +35,7 @@ npm run dev
 ## 확인 방법
 
 - `.env`가 없으면 요청 주소가 `undefined/...`가 됩니다. `cp .env.example .env`부터 확인합니다.
+- 시연을 시작할 때 `src/components/pages/MyPage.js`의 fetch에서 `credentials: "include"`를 잠시 지우고 로그인하면 `GET /users/me`가 401로 실패합니다. 요청마다 옵션을 적어야 하는 문제를 확인한 뒤 되돌립니다.
 
 ## 완성 코드
 
