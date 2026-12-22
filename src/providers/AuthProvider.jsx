@@ -40,7 +40,7 @@ export default function AuthProvider({ children }) {
   };
 
   const logout = async () => {
-    // TODO(자율 실습 #7): authService로 로그아웃을 구현합니다
+    // TODO(수업 실습 #7): authService로 로그아웃을 구현합니다
   };
 
   const updateMe = async (formData) => {
