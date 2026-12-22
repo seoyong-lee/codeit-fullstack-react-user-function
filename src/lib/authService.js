@@ -15,6 +15,6 @@ export const authService = {
       body: JSON.stringify({ email, password }),
     }),
 
-  // TODO(자율 실습 #7): 로그아웃 메서드를 정의합니다.
+  // TODO(수업 실습 #7): 로그아웃 메서드를 정의합니다.
   // API 문서를 보고 defaultFetch와 cookieFetch 가운데 알맞은 것을 고릅니다.
 };
