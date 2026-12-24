@@ -13,7 +13,9 @@ async function parse(res) {
     }
   }
   if (!res.ok) {
-    const error = new Error(data?.message || `API error: ${res.status}`);
+    // 이 서버는 오류 메시지를 글자로 보내기도 합니다 (예: "이미 가입한 유저입니다.")
+    const message = typeof data === "string" ? data : data?.message;
+    const error = new Error(message || `API error: ${res.status}`);
     error.status = res.status;
     throw error;
   }
