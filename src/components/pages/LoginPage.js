@@ -8,7 +8,6 @@ import HorizontalRule from "../HorizontalRule";
 import Link from "next/link";
 import styles from "./LoginPage.module.css";
 import { useRouter } from "next/navigation";
-import { authService } from "@/lib/authService";
 
 function LoginPage() {
   const [values, setValues] = useState({
