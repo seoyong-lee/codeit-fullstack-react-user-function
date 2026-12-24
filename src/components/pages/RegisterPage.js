@@ -65,8 +65,9 @@ function RegisterPage() {
       );
 
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || "회원가입에 실패했습니다.");
+        // 서버가 보낸 메시지(예: "이미 가입한 유저입니다.")가 있으면 그대로 보여줍니다
+        const message = await response.text();
+        throw new Error(message || "회원가입에 실패했습니다.");
       }
 
       router.push("/login");
