@@ -1,0 +1,142 @@
+"use client";
+
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import Label from "../Label";
+import Input from "../Input";
+import Button from "../Button";
+import Link from "next/link";
+import HorizontalRule from "../HorizontalRule";
+import styles from "./RegisterPage.module.css";
+import { authService } from "@/lib/authService";
+import { useAuth } from "@/providers/AuthProvider";
+
+function RegisterPage() {
+  const [values, setValues] = useState({
+    name: "",
+    email: "",
+    password: "",
+    passwordRepeat: "",
+  });
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  // TODO 6-3: useAuth()에서 register를 꺼냅니다
+  const router = useRouter();
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+    setValues((prevValues) => ({
+      ...prevValues,
+      [name]: value,
+    }));
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    if (
+      !values.name ||
+      !values.email ||
+      !values.password ||
+      !values.passwordRepeat
+    ) {
+      setError("모든 필드를 입력해주세요.");
+      return;
+    }
+
+    if (values.password !== values.passwordRepeat) {
+      setError("비밀번호가 일치하지 않습니다.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setError(null);
+
+      // TODO 6-4: authService.register 대신 useAuth()의 register를 호출합니다
+      await authService.register(values.name, values.email, values.password);
+
+      // TODO 6-5: register()가 가입 후 로그인까지 하므로 /login 대신 /me로 이동합니다
+      router.push("/login");
+    } catch (error) {
+      setError(error.message || "회원가입에 실패했습니다.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <>
+      <h1 className={styles.Heading}>회원가입</h1>
+      <Button
+        className={styles.GoogleButton}
+        type="button"
+        appearance="outline"
+        as="a"
+        href={`${process.env.NEXT_PUBLIC_API_URL}/auth/google`}
+      >
+        <img src="/images/google.svg" alt="Google" />
+        구글로 시작하기
+      </Button>
+      <HorizontalRule className={styles.HorizontalRule}>또는</HorizontalRule>
+      <form className={styles.Form} onSubmit={handleSubmit}>
+        <Label className={styles.Label} htmlFor="name">
+          이름
+        </Label>
+        <Input
+          id="name"
+          className={styles.Input}
+          name="name"
+          type="text"
+          placeholder="김링크"
+          value={values.name}
+          onChange={handleChange}
+        />
+        <Label className={styles.Label} htmlFor="email">
+          이메일
+        </Label>
+        <Input
+          id="email"
+          className={styles.Input}
+          name="email"
+          type="email"
+          placeholder="example@email.com"
+          value={values.email}
+          onChange={handleChange}
+        />
+        <Label className={styles.Label} htmlFor="password">
+          비밀번호
+        </Label>
+        <Input
+          id="password"
+          className={styles.Input}
+          name="password"
+          type="password"
+          placeholder="비밀번호"
+          value={values.password}
+          onChange={handleChange}
+        />
+        <Label className={styles.Label} htmlFor="passwordRepeat">
+          비밀번호 확인
+        </Label>
+        <Input
+          id="passwordRepeat"
+          className={styles.Input}
+          name="passwordRepeat"
+          type="password"
+          placeholder="비밀번호 확인"
+          value={values.passwordRepeat}
+          onChange={handleChange}
+        />
+        {error && <div className={styles.Error}>{error}</div>}
+        <Button className={styles.Button} disabled={loading}>
+          {loading ? "가입 중..." : "회원가입"}
+        </Button>
+        <div>
+          이미 회원이신가요? <Link href="/login">로그인하기</Link>
+        </div>
+      </form>
+    </>
+  );
+}
+
+export default RegisterPage;
